@@ -1,0 +1,42 @@
+/* FiliusCore CMS Web Pública — Tokens tintados desde brandColor, tipografía fluida y físicas spring */
+:root {
+  --brand: #1e3a5f;
+  --brand-contrast: #ffffff;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --bg-canvas: color-mix(in oklab, var(--brand) 3.5%, #ffffff);
+  --bg-surface: color-mix(in oklab, var(--brand) 6%, #ffffff);
+  --bg-elevated: #ffffff;
+  --bg-glass: color-mix(in oklab, var(--bg-canvas) 84%, transparent);
+  --bg-subtle: color-mix(in oklab, var(--brand) 9%, #ffffff);
+
+  --text-strong: color-mix(in oklab, var(--brand) 22%, #0b111a);
+  --text-body: color-mix(in oklab, var(--brand) 18%, #1d2735);
+  --text-muted: color-mix(in oklab, var(--brand) 28%, #475467);
+
+  --border-soft: color-mix(in oklab, var(--brand) 14%, #ffffff);
+  --border-strong: color-mix(in oklab, var(--brand) 28%, #ffffff);
+
+  --brand-hover: color-mix(in oklab, var(--brand) 86%, #000000);
+  --brand-soft: color-mix(in oklab, var(--brand) 11%, #ffffff);
+
+  --danger-text: #991b1b;
+  --danger-bg: color-mix(in oklab, #b42318 10%, #ffffff);
+  --danger-border: color-mix(in oklab, #b42318 28%, #ffffff);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 4px 16px color-mix(in oklab, var(--brand) 7%, transparent);
+  --shadow-md: 0 14px 36px color-mix(in oklab, var(--brand) 12%, transparent);
+
+  --text-xs: clamp(0.78rem, 0.75rem + 0.14vw, 0.86rem);
+  --text-sm: clamp(0.9rem, 0.87rem + 0.18vw, 0.98rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --text-lg: clamp(1.15rem, 1.06rem + 0.45vw, 1.4rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --text-2xl: clamp(1.9rem, 1.45rem + 2.1vw, 3.1rem);
+
+  --space-section: clamp(2.5rem, 5vw, 4.5rem);
+  --container-max: 1120px;
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FiliusCore — Catálogo Digital</title>
+  <meta name="description" content="Catálogo digital de productos y servicios con pedidos directos por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FiliusCore — Catálogo Digital">
+  <meta property="og:description" content="Catálogo digital de productos y servicios con pedidos directos por WhatsApp.">
+  <meta property="og:image" content="/uploads/portada-demo.webp">
+  <meta property="og:locale" content="es_CO">
+  <link rel="preload" as="fetch" href="/schema.json" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="/data/content.json" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/catalog.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#portada" class="brand-link">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span id="header-brand-name" class="brand-name">Cargando negocio…</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#historia" class="nav-link">Nosotros</a>
+        <a id="header-cta-whatsapp" class="btn btn--primary btn--sm" href="#catalogo" target="_blank" rel="noopener noreferrer">
+          Pedir por WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section id="portada" class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p id="hero-eyebrow" class="eyebrow">Selección disponible</p>
+          <h1 id="hero-title" class="hero__title">Cargando propuesta principal…</h1>
+          <p id="hero-description" class="hero__description">Estamos preparando los productos y horarios más recientes para ti.</p>
+          <p id="hero-hours" class="hero__hours" hidden></p>
+          <div class="hero__actions">
+            <a id="hero-cta-whatsapp" class="btn btn--primary" href="#catalogo" target="_blank" rel="noopener noreferrer">
+              Escribir por WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="#catalogo">Explorar catálogo</a>
+          </div>
+        </div>
+
+        <figure class="hero__media">
+          <img
+            id="hero-image"
+            class="hero__img"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+            alt=""
+            hidden
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="catalog-title" class="section-title">Catálogo</h2>
+            <p id="catalog-count" class="catalog-count" aria-live="polite">Cargando elementos…</p>
+          </div>
+
+          <div class="catalog-controls">
+            <label for="catalog-search" class="sr-only">Buscar en el catálogo</label>
+            <input
+              id="catalog-search"
+              class="search-input"
+              type="search"
+              placeholder="Buscar producto o detalle…"
+              autocomplete="off"
+              maxlength="80"
+            >
+          </div>
+        </div>
+
+        <div id="category-filters" class="filter-bar" role="group" aria-label="Filtrar por categoría"></div>
+
+        <div id="catalog-status" class="status-message" role="alert" hidden></div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <section id="historia" class="about-section" aria-labelledby="about-title">
+      <div class="container about-card">
+        <div class="about-card__body">
+          <p class="eyebrow">Sobre nosotros</p>
+          <h2 id="about-title" class="section-title">Nuestra historia</h2>
+          <p id="about-description" class="about-card__text"></p>
+          <p id="about-hours" class="about-card__hours" hidden></p>
+        </div>
+        <div class="about-card__action">
+          <a id="about-cta-whatsapp" class="btn btn--primary" href="#catalogo" target="_blank" rel="noopener noreferrer">
+            Consultar disponibilidad
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p id="footer-brand" class="footer-brand">FiliusCore CMS</p>
+        <p id="footer-hours" class="footer-meta"></p>
+      </div>
+      <a href="/admin/" class="footer-admin-link">Panel de administración</a>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="container status-message">
+      Activa JavaScript en tu navegador para visualizar el catálogo actualizado.
+    </div>
+  </noscript>
+
+  <script type="module" src="/assets/js/site-render.js"></script>
+</body>
+</html>

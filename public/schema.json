@@ -1,0 +1,41 @@
+{
+  "project": {
+    "name": "Café & Taller Origen",
+    "brandColor": "#1E3A5F",
+    "currency": "COP",
+    "locale": "es-CO"
+  },
+  "sections": [
+    {
+      "id": "configuracion",
+      "label": "Información del Negocio",
+      "type": "singleton",
+      "sheetName": "Configuracion",
+      "fields": [
+        { "key": "nombre", "label": "Nombre comercial", "type": "text", "required": true, "maxLength": 80 },
+        { "key": "titular", "label": "Frase principal (Portada)", "type": "text", "required": true, "maxLength": 120 },
+        { "key": "descripcion", "label": "Quiénes somos", "type": "textarea", "required": true, "maxLength": 600 },
+        { "key": "whatsapp", "label": "WhatsApp (con indicativo, ej. 57300...)", "type": "text", "required": true, "pattern": "^[0-9]{10,15}$" },
+        { "key": "horario", "label": "Horarios de atención", "type": "text", "required": false, "maxLength": 140 },
+        { "key": "portada", "label": "Imagen principal", "type": "image", "required": true, "aspectRatio": "16/9" }
+      ]
+    },
+    {
+      "id": "catalogo",
+      "label": "Catálogo / Menú",
+      "type": "collection",
+      "sheetName": "Catalogo",
+      "itemLabel": "Ítem",
+      "maxItems": 300,
+      "fields": [
+        { "key": "id", "label": "ID", "type": "text", "required": true, "readonly": true, "autoId": true },
+        { "key": "nombre", "label": "Nombre", "type": "text", "required": true, "maxLength": 90 },
+        { "key": "categoria", "label": "Categoría", "type": "select", "required": true, "options": ["Destacados", "Principal", "Complementos"] },
+        { "key": "precio", "label": "Precio", "type": "number", "required": true, "min": 0 },
+        { "key": "descripcion", "label": "Descripción corta", "type": "textarea", "required": false, "maxLength": 280 },
+        { "key": "imagen", "label": "Foto", "type": "image", "required": false, "aspectRatio": "4/3" },
+        { "key": "disponible", "label": "Disponible", "type": "boolean", "required": true, "default": true }
+      ]
+    }
+  ]
+}

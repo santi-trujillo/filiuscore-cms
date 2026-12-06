@@ -1,0 +1,12 @@
+{
+  "name": "filiuscore-cms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FiliusCore CMS — Motor Universal de Contenidos Cero Servidor (FiliusTec)",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:syntax": "node scripts/check-project.mjs"
+  }
+}

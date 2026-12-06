@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "version": 1,
+    "updatedAt": "2026-12-06T21:00:00.000Z"
+  },
+  "sections": {
+    "configuracion": {
+      "nombre": "Café & Taller Origen",
+      "titular": "Café de especialidad tostado cada semana en lotes pequeños",
+      "descripcion": "Trabajamos directamente con fincas de montaña para ofrecer granos frescos, métodos filtrados y repostería artesanal en un espacio pensado para conversar o trabajar.",
+      "whatsapp": "573001234567",
+      "horario": "Lunes a sábado de 8:00 a. m. a 8:00 p. m.",
+      "portada": "/uploads/portada-demo.webp"
+    },
+    "catalogo": [
+      {
+        "id": "item-1",
+        "nombre": "Espresso Doble Origen Huila",
+        "categoria": "Destacados",
+        "precio": 8500,
+        "descripcion": "Extracción balanceada con notas a panela, cacao y frutos rojos.",
+        "imagen": "/uploads/espresso-huila.webp",
+        "disponible": true
+      },
+      {
+        "id": "item-2",
+        "nombre": "Método V60 Filtrado",
+        "categoria": "Principal",
+        "precio": 12000,
+        "descripcion": "Taza limpia y aromática preparada al momento frente a ti.",
+        "imagen": "/uploads/v60-filtrado.webp",
+        "disponible": true
+      },
+      {
+        "id": "item-3",
+        "nombre": "Torta de Banano y Nuez",
+        "categoria": "Complementos",
+        "precio": 9500,
+        "descripcion": "Porción tibia horneada cada mañana con mantequilla clarificada.",
+        "imagen": "/uploads/torta-banano.webp",
+        "disponible": true
+      }
+    ]
+  }
+}

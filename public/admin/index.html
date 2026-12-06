@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de Administración — FiliusCore CMS</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="stylesheet" href="/admin/admin-components.css">
+  <link rel="stylesheet" href="/admin/admin-collection.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Vista de acceso -->
+    <main id="login-view" class="login-view" hidden>
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="brand-badge" id="login-brand-name">Panel del Sitio</div>
+        <h1 id="login-title" class="login-title">Inicia sesión para editar</h1>
+        <p class="login-subtitle">Ingresa tu contraseña administrativa para actualizar textos, precios y fotos de tu página web.</p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="field-group">
+            <label for="login-password" class="field-label">Contraseña</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              class="field-input"
+              autocomplete="current-password"
+              maxlength="128"
+              required
+            >
+          </div>
+          <p id="login-error" class="form-feedback form-feedback--error" role="alert" hidden></p>
+          <button type="submit" id="login-submit" class="btn btn--primary btn--full">Entrar al panel</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Vista principal del panel -->
+    <div id="admin-view" class="admin-view" hidden>
+      <header class="topbar">
+        <div class="topbar__inner">
+          <div class="topbar__brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <div>
+              <h1 id="project-title" class="topbar__title">Panel de Contenidos</h1>
+              <p id="last-updated-text" class="topbar__meta">Sin publicar aún</p>
+            </div>
+          </div>
+
+          <div class="topbar__actions">
+            <span id="draft-counter" class="draft-pill" aria-live="polite">Sin cambios pendientes</span>
+            <button type="button" id="btn-sync-sheets" class="btn btn--ghost">Traer cambios de Google Sheets</button>
+            <button type="button" id="btn-publish" class="btn btn--primary" disabled>Publicar cambios</button>
+            <button type="button" id="btn-logout" class="btn btn--subtle">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <nav id="section-tabs" class="section-tabs" aria-label="Secciones del sitio"></nav>
+      </header>
+
+      <main id="workspace-main" class="workspace-main">
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+        <div id="sections-container" class="sections-container"></div>
+      </main>
+    </div>
+
+    <!-- Modal nativo para crear / editar ítem de colección -->
+    <dialog id="item-dialog" class="modal" aria-labelledby="item-dialog-title">
+      <form id="item-dialog-form" class="modal__box" novalidate>
+        <header class="modal__header">
+          <h2 id="item-dialog-title" class="modal__title">Editar elemento</h2>
+          <button type="button" id="item-dialog-close" class="btn-icon" aria-label="Cerrar ventana">✕</button>
+        </header>
+        <div id="item-dialog-fields" class="modal__body"></div>
+        <p id="item-dialog-error" class="form-feedback form-feedback--error" role="alert" hidden></p>
+        <footer class="modal__footer">
+          <button type="button" id="item-dialog-cancel" class="btn btn--ghost">Cancelar</button>
+          <button type="submit" id="item-dialog-save" class="btn btn--primary">Guardar en borrador</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Modal nativo para confirmaciones (eliminar, conflicto 409, recarga Sheets) -->
+    <dialog id="confirm-dialog" class="modal modal--compact" aria-labelledby="confirm-dialog-title">
+      <div class="modal__box">
+        <header class="modal__header">
+          <h2 id="confirm-dialog-title" class="modal__title">Confirmar acción</h2>
+        </header>
+        <div class="modal__body">
+          <p id="confirm-dialog-message" class="confirm-message"></p>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" id="confirm-dialog-cancel" class="btn btn--ghost">Cancelar</button>
+          <button type="button" id="confirm-dialog-ok" class="btn btn--primary">Confirmar</button>
+        </footer>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" src="/admin/js/app.js"></script>
+</body>
+</html>
